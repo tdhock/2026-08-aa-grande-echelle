@@ -1,6 +1,6 @@
 Le but de ce TP est de créer un package R avec un nouveau Learner pour mlr3.
 
-[Inscrivez-vous ici](https://github.com/tdhock/2026-01-aa-grande-echelle/wiki/projets) pour que chacun travaille sur un sujet différent.
+[Inscrivez-vous ici](https://github.com/tdhock/2026-08-aa-grande-echelle/wiki/projets) pour que chacun travaille sur un sujet différent.
 
 # Contenu du package
 
