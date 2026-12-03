@@ -10,7 +10,7 @@ Votre package doit contenir, dans un dépôt sur GitHub,
 
 * `R/Learner.R`, définir nouvelle classe pour votre Learner.
   * utiliser `other.pkg::other.funs()` pour les fonctions train et predict.
-  * dans `initialize()` définir au moins un hyper-paramètre, `param_set = paradox::ps(…)`
+  * dans `initialize()` définir au moins un hyper-paramètre pour régularisation, `param_set = paradox::ps(…)`
 * `man/Learner.Rd`, documentation pour votre Learner.
   * exemple avec `train()` et `predict()`.
   * pour données, utiliser `mlr3::tsk()`.
