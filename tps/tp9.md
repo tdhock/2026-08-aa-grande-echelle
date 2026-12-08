@@ -14,6 +14,10 @@ Votre package doit contenir, dans un dépôt sur GitHub,
 * `man/Learner.Rd`, documentation pour votre Learner.
   * exemple avec `train()` et `predict()`.
   * pour données, utiliser `mlr3::tsk()`.
+  * est-ce que vous avez documenté les hyper-paramètres de régularisation ?
+    * les valeurs min / max typiques, et extrêmes ?
+    * est-ce qu’on varie sur l’échelle linéaire ou logarithmique ?
+    * est-ce que les petites ou grandes valeurs risquent de donner un sous-apprentissage ?
 * `tests/`
   * `testthat.R`: `if(require(testthat))test_check("ton.pkg")`
   * `testthat/test-CRAN.R`
@@ -39,31 +43,27 @@ Faire une démonstration que votre package marche pour l’apprentissage.
 Écrire un script R qui utilise votre package dans un `mlr3::benchmark()`.
 
 * Utiliser au moins deux jeux de données (de régression ou classification).
-* Votre benchmark doit comprendre au moins 4 Learners
-  * ton nouveau Learner
+* Votre benchmark doit comprendre au moins 5 Learners
+  * ton nouveau Learner, hyper-paramètres par défaut.
+  * ton nouveau Learner, avec auto tuner pour choisir un hyper-paramètre de régularisation.
   * featureless (pour démontrer que votre Learner apprend quelque chose de non-triviale)
   * modèle linéare, `mlr3learners::Learner*CVGlmnet`
   * plus proche voisins, avec `auto_tuner` pour choisir le meilleur nombre de voisins entre 1 et 30.
 * Validation croisée à 5 blocs.
-* Calculer les taux d’erreur de prédiction dans la validation croisée.
+* Calculer les taux d’erreur de prédiction sur test dans la validation croisée.
 
-Utilisez `ggplot2` pour dessiner les résultats.
+Inclure deux graphiques·:
 
-* X = taux d’erreur
-* Y = algorithme
-* un point pour chaque division de validation croisée
-* `facet_grid()` un panneau pour chaque jeu de données
+* X = erreur sur test, Y = algorithme, facet = données.
+* X = hyper-paramètre, Y = erreur, color = ensemble (sous-entraînement ou validation), facet = données et iteration de validation croisée.
 
-Comme ça 
-
-![alt](tp1-err-dots.png)
-
-![alt](tp1-err-facets.png)
+[Comme ça](https://github.com/mlr-org/mlr3extralearners/pull/632#issuecomment-7442620575)
 
 Écrire une réponse à ces questions :
 
 * est-ce que votre algorithme apprend quelque chose de non-triviale dans les deux jeux de données ?
 * est-ce que votre algorithme est aussi bon que le modèle linéaire et les plus proches voisins ?
+* est-ce que les hyper-paramètres par defaut de votre Learner sont suffisant pour obtenir des taux d’erreur optimaux ? Ou est-ce que l’auto-tuner marche mieux ?
 
 # PDF à soumettre
 
@@ -71,7 +71,7 @@ Soumettez votre rapport en fichier PDF (en français ou anglais) avec
 
 * un lien vers votre package dans un dépôt public sur GitHub,
 * vos codes pour la démo/benchmark,
-* votre graphique pour l’erreur de prédiction dans la validation croisée.
+* vos graphiques.
 * vos réponses aux questions ci-dessus.
 * mettez en gras une section « extra points » si vous tenter les exercices facultatives ci-dessous.
 * suivez [les standards dans la rédaction de code R](https://docs.google.com/document/d/1Mw5Nk9UHEoF_c1b5JqDCdeXP5pX1HPCQ8HSGCsVSw7M)
