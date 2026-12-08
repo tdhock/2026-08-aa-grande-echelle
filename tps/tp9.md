@@ -63,7 +63,7 @@ Inclure deux graphiques·:
 
 * est-ce que votre algorithme apprend quelque chose de non-triviale dans les deux jeux de données ?
 * est-ce que votre algorithme est aussi bon que le modèle linéaire et les plus proches voisins ?
-* est-ce que les hyper-paramètres par defaut de votre Learner sont suffisant pour obtenir des taux d’erreur optimaux ? Ou est-ce que l’auto-tuner marche mieux ?
+* est-ce que les hyper-paramètres par defaut de votre Learner sont suffisants pour obtenir des taux d’erreur optimaux ? Ou est-ce que l’auto-tuner marche mieux ?
 
 # PDF à soumettre
 
